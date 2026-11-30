@@ -1,0 +1,2 @@
+streamlit[auth]>=1.50,<2
+gspread>=6.1,<7
