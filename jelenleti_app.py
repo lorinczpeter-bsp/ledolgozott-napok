@@ -96,7 +96,8 @@ def asset64(name):
 
 def brand(st):
     """A2 arculat: navy felső sáv logóval és morzsamenüvel, teljes szélességű tartalom."""
-    from bsp_guard import portal_link_html
+    import sugo
+    from bsp_guard import help_html, portal_link_html
     fonts = ''.join(f'@font-face{{font-family:{fam};src:url(data:font/ttf;base64,{asset64(fn)})}}'
                     for fam, fn in [('Fira', 'FiraSans-Regular.ttf'), ('Montserrat', 'Montserrat.ttf')])
     st.markdown('<style>' + fonts + f'''
@@ -128,7 +129,8 @@ def brand(st):
     st.markdown(f'''<div class="topbar"><div class="topbar-in">
       <img src="data:image/png;base64,{asset64('logo_ui.png')}" alt="Bábolna Sped">
       <div class="crumb">{portal_link_html()}<span class="sep">/</span>
-      <span class="cur">Sofőrök havi összesítője</span></div></div></div>''', unsafe_allow_html=True)
+      <span class="cur">Sofőrök havi összesítője</span></div>
+      {help_html(sugo.CIM, sugo.BEVEZETO, sugo.FEJEZETEK, sugo.LABLEC)}</div></div>''', unsafe_allow_html=True)
     st.markdown('<div class="pagehead"><h1>Sofőrök havi összesítője</h1>'
                 '<p>Jelenléti napok · átlagos munkanapszám · kilométer / sofőrnap</p></div>', unsafe_allow_html=True)
     st.write('')
